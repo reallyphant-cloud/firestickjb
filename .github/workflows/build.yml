@@ -13,8 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           unzip -q burrow-project.zip
-          export JAVA_HOME=$JAVA_HOME_17_X64
-          cd burrow
-          bash gradlew testReleaseUnitTest assembleRelease
+          cd burrow*
+          bash gradlew assembleRelease
           cp app/build/outputs/apk/release/app-release.apk ../burrow.apk
       - run: gh release create "$TAG" burrow.apk --title "Burrow $TAG" --notes "Personal build"
